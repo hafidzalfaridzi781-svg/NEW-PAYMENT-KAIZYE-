@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT KAIZYE⚡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .payment-option {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .payment-option:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .payment-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-title i {
+            font-size: 1.6rem;
+        }
+
+        .payment-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .qris-container {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .qris-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .qris-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .payment-info {
+            flex: 2;
+            min-width: 250px;
+        }
+
+        .payment-info p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .admin-contact {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+        }
+
+        .admin-contact h2 {
+            margin-bottom: 15px;
+        }
+
+        .telegram-btn {
+            display: inline-block;
+            background: #0088cc;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .telegram-btn:hover {
+            transform: scale(1.05);
+            background: #0077b3;
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .music-info {
+            font-size: 0.9rem;
+        }
+
+        .music-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .music-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .payment-details {
+                flex-direction: column;
+            }
+            
+            .qris-container {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kaizye Store</h1>
+            <p>Lakukan pembayaran untuk menyelesaikan pesanan Anda</p>
+        </header>
+        
+        <div class="payment-methods">
+            <div class="payment-option">
+                <h2 class="payment-title">
+                    <i>💳</i> Transfer Dana
+                </h2>
+                <div class="payment-details">
+                    <div class="payment-info">
+                        <p><strong>Nomor:</strong> 088229286129</p>
+                        <p><strong>Atas Nama:</strong> N/A ROH*****</p>
+                        <button class="copy-btn" onclick="copyToClipboard('088229286129')">Salin Nomor</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-option">
+                <h2 class="payment-title">
+                    <i>📱</i> QRIS
+                </h2>
+                <div class="payment-details">
+                    <div class="qris-container">
+                        <div class="qris-image">
+                            <img src="https://files.catbox.moe/iwygx9.jpg" alt="QRIS Code">
+                        </div>
+                        <p style="margin-top: 10px;">Scan kode QR di atas</p>
+                    </div>
+                    <div class="payment-info">
+                        <p>Gunakan aplikasi e-wallet atau mobile banking untuk scan QRIS di samping.</p>
+                        <p>QRIS dapat digunakan untuk berbagai metode pembayaran digital.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-contact">
+            <h2>Butuh Bantuan?</h2>
+            <p>Hubungi admin kami untuk pertanyaan atau konfirmasi pembayaran</p>
+            <a href="https://t.me/KAIZYE_STORE" class="telegram-btn" target="_blank">
+                Hubungi Admin di Telegram
+            </a>
+        </div>
+    </div>
+    
+    <div class="music-player">
+        <div class="music-info">
+            <p>DAUN JATUH - RESAH JADI LUKA</p>
+        </div>
+        <div class="music-controls">
+            <button class="music-btn" id="playBtn">▶️</button>
+            <button class="music-btn" id="pauseBtn">⏸️</button>
+            <button class="music-btn" id="stopBtn">⏹️</button>
+        </div>
+        <audio id="bgMusic" loop>
+            <source src="https://files.catbox.moe/3f0ia3.jpg" type="audio/mpeg">
+            Browser Anda tidak mendukung elemen audio.
+        </audio>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Kaizye Store. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Fungsi untuk menyalin teks ke clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Nomor berhasil disalin: ' + text);
+            }, function(err) {
+                alert('Gagal menyalin nomor: ', err);
+            });
+        }
+        
+        // Kontrol musik
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        
+        playBtn.addEventListener('click', () => {
+            audio.play();
+        });
+        
+        pauseBtn.addEventListener('click', () => {
+            audio.pause();
+        });
+        
+        stopBtn.addEventListener('click', () => {
+            audio.pause();
+            audio.currentTime = 0;
+        });
+        
+        // Otomatis memutar musik saat halaman dimuat (dengan izin pengguna)
+        window.addEventListener('load', () => {
+            // Tidak otomatis memutar untuk menghormati preferensi pengguna
+            // audio.play().catch(e => console.log("Autoplay prevented: ", e));
+        });
+    </script>
+</body>
+</html>
